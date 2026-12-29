@@ -1,0 +1,92 @@
+/* Working As Evolved – website. Kleuren uit de tekencode van de films en huisstijl/; geen externe lettertypen. */
+:root {
+  --achtergrond: #E9DFBF;
+  --streep: #E2D7B3;
+  --vlak: #FFFDF4;
+  --lijn: #1C1030;
+  --tekst: #1C1030;
+  --zacht: #54465F;
+  --rood: #C81E34;
+  --geel: #FFD35C;
+  --hout: #8B5A3C;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: repeating-linear-gradient(90deg, var(--achtergrond) 0 74px, var(--streep) 74px 140px);
+  color: var(--tekst);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+a { color: var(--tekst); text-decoration-color: var(--rood); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--rood); }
+a:focus-visible { outline: 3px solid var(--rood); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: 2.1rem; font-weight: 900; margin: 1.2rem 0 0.25rem; }
+h2 { font-size: 1.4rem; font-weight: 800; margin: 2.2rem 0 0.6rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+code { font-size: 0.88em; background: #F1E9CF; padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.datum { color: var(--zacht); margin-top: 0; }
+
+/* Startpagina */
+.kop { margin: 1.5rem 0 0; }
+.kop img { display: block; width: 100%; height: auto; border: 4px solid var(--lijn); border-radius: 18px; }
+.kop h1 { position: absolute; left: -9999px; }
+.zin { font-size: 1.45rem; line-height: 1.25; font-weight: 800; text-align: center; text-wrap: balance; max-width: 32rem; margin: 1.6rem auto 0.6rem; }
+.uitnodiging { text-align: center; text-wrap: pretty; max-width: 34rem; margin: 0 auto 1.8rem; }
+
+.kanalen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 1rem; }
+.knop {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.1rem 1rem;
+  padding: 0.8rem 1rem; border: 3px solid var(--lijn); border-radius: 12px;
+  background: var(--geel); text-decoration: none; font-weight: 800;
+}
+.knop .naam { display: flex; align-items: center; gap: 0.6rem; }
+.knop .logo { width: 22px; height: 22px; flex: none; }
+.knop .handle { font-weight: 500; font-size: 0.92rem; overflow-wrap: anywhere; }
+.knop.hoofd { background: var(--rood); color: #fff; }
+.knop:hover { background: var(--vlak); color: var(--tekst); }
+
+.uitleg { font-size: 0.95rem; }
+
+/* Lijst met Shorts */
+.shorts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.shorts li { padding: 0.75rem; display: flex; gap: 1rem; align-items: center; background: var(--vlak); border: 3px solid var(--lijn); border-radius: 12px; }
+.shorts li > div { min-width: 0; }
+.shorts .thumb { flex: none; display: block; line-height: 0; }
+.shorts .thumb img { width: 72px; height: 128px; object-fit: cover; border-radius: 6px; }
+.shorts .titel { font-weight: 800; font-size: 1.1rem; line-height: 1.3; }
+.shorts .info { color: var(--zacht); font-size: 0.92rem; margin-top: 0.35rem; overflow-wrap: anywhere; }
+
+/* Tekstpagina's: een vel papier op de muur */
+.tekst { background: var(--vlak); border: 4px solid var(--lijn); border-radius: 18px; padding: 0.4rem 1.6rem 1.6rem; margin-top: 1.5rem; }
+.terug { display: inline-block; margin-top: 1.1rem; }
+.tekst ul, .tekst ol { padding-left: 1.5rem; }
+.tekst li { margin: 0.35rem 0; }
+
+/* De balie */
+footer {
+  margin-top: 3rem; padding: 1.4rem 16px 2.2rem; text-align: center;
+  background: var(--hout); border-top: 5px solid var(--lijn); color: #fff;
+}
+footer a { color: #fff; text-decoration-color: var(--geel); }
+footer a:hover { color: var(--geel); }
+footer p { margin: 0.3rem 0; }
+
+@media (max-width: 480px) {
+  .kanalen { grid-template-columns: minmax(0, 1fr); }
+  .zin { font-size: 1.25rem; }
+  .tekst { margin-left: 8px; margin-right: 8px; padding: 0.3rem 1.1rem 1.2rem; }
+}
